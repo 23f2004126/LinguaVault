@@ -1,30 +1,27 @@
 services:
   - type: web
     name: linguavault-backend
-    env: docker
-    plan: starter
+    runtime: docker
+    plan: free
     dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    autoDeployTrigger: commit
+    healthCheckPath: /health
     envVars:
       - key: APP_ENV
         value: production
       - key: FRONTEND_ORIGIN
         sync: false
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: linguavault-db
+          property: connectionString
       - key: RETRIEVAL_BACKEND
         value: pgvector
       - key: STORAGE_BACKEND
-        value: s3
-      - key: S3_BUCKET
-        sync: false
-      - key: S3_REGION
-        sync: false
-      - key: S3_ACCESS_KEY_ID
-        sync: false
-      - key: S3_SECRET_ACCESS_KEY
-        sync: false
+        value: local
       - key: JWT_SECRET_KEY
-        sync: false
+        generateValue: true
       - key: GEMINI_API_KEY
         sync: false
       - key: GROQ_API_KEY
@@ -32,9 +29,17 @@ services:
 
   - type: web
     name: linguavault-frontend
-    env: docker
-    plan: starter
+    runtime: docker
+    plan: free
     dockerContext: ./frontend
+    dockerfilePath: ./frontend/Dockerfile
+    autoDeployTrigger: commit
     envVars:
       - key: NEXT_PUBLIC_API_BASE_URL
         sync: false
+
+databases:
+  - name: linguavault-db
+    plan: free
+    databaseName: linguavault
+    user: linguavault
