@@ -1,0 +1,6 @@
+ticket_type,question,answer,language,notes
+Auth,"What if the password reset token is expired?","Ask the user to request a new reset link. Expired tokens cannot be reused.",English,"Common issue"
+Payments,"How long do wallet refunds take?","Wallet refunds are usually completed within 24 hours after approval.",English,"Escalate if older than 48 hours"
+Billing,"How do I correct GST details on an invoice?","Raise a billing correction request before month-end close.",English,"Finance queue"
+Security,"What should agents do if MFA codes are not received?","Verify the phone number, ask the user to retry after 2 minutes, then escalate to security support.",English,"High priority"
+Delivery,"What if the shipment status is stuck for 5 days?","Open a logistics escalation and inform the customer within the same business day.",English,"Ops process"

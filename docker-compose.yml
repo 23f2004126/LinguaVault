@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: linguavault
+      POSTGRES_USER: linguavault
+      POSTGRES_PASSWORD: linguavault
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      APP_ENV: production
+      FRONTEND_ORIGIN: http://localhost:3000
+      DATABASE_URL: postgresql://linguavault:linguavault@postgres:5432/linguavault
+      RETRIEVAL_BACKEND: pgvector
+      STORAGE_BACKEND: local
+      JWT_SECRET_KEY: change-me
+      DEMO_USER_EMAIL: demo@linguavault.local
+      DEMO_USER_PASSWORD: demo12345
+    ports:
+      - "8001:8001"
+    depends_on:
+      - postgres
+
+  frontend:
+    build:
+      context: ./frontend
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8001
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

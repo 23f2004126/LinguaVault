@@ -1,0 +1,26 @@
+EMPLOYEE HANDBOOK EXTRACT
+
+Section 1. Joining
+All new employees serve a probation period of 6 months.
+Laptop issuance normally happens on the first working day.
+HR orientation is mandatory within the first 3 business days.
+
+Section 2. Access and Security
+Cross-team access requests must be approved by both the reporting manager and the destination team's data owner.
+Temporary access automatically expires after 30 days unless renewed.
+All privileged access must use multi-factor authentication.
+
+Section 3. Travel
+Domestic travel should be booked at least 14 days in advance unless there is a critical business exception.
+Hotel bookings above the approved city budget require director approval.
+Expense claims must be filed within 7 days after travel completion.
+
+Section 4. Performance
+Mid-year reviews happen in June.
+Year-end reviews happen in December.
+Promotion recommendations require calibration review and business approval.
+
+Section 5. Equipment
+Damaged devices must be reported to IT within 24 hours.
+Peripheral reimbursements are capped at 5000 INR per calendar year.
+Employees leaving the company must return all issued hardware on or before the last working day.
